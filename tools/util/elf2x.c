@@ -140,7 +140,9 @@ int main(int argc, char** argv) {
 
 		fread( &prg_heads[i], 1, sizeof(PRG_HEADER), fp );
 
-		if( prg_heads[i].flags == 4 ) {
+		// Only loadable segments go into the executable: others (such as
+		// the GNU_STACK header clang's objects bring, at address 0) don't.
+		if( (prg_heads[i].seg_type != PT_LOAD) || (prg_heads[i].flags == 4) ) {
 			continue;
 		}
 
@@ -148,14 +150,14 @@ int main(int argc, char** argv) {
 			exe_taddr = prg_heads[i].p_vaddr;
 		}
 
-		if( prg_heads[i].p_vaddr > exe_haddr ) {
-			exe_haddr = prg_heads[i].p_vaddr;
+		// The end of the furthest segment's data, whichever header it is
+		if( (prg_heads[i].p_vaddr + prg_heads[i].p_filesz) > exe_haddr ) {
+			exe_haddr = prg_heads[i].p_vaddr + prg_heads[i].p_filesz;
 		}
 
 	}
 
-	exe_tsize  = (exe_haddr - exe_taddr);
-	exe_tsize += prg_heads[head.prg_entry_count - 1].p_filesz;
+	exe_tsize = (exe_haddr - exe_taddr);
 
 	if (!quiet)
 		printf(
@@ -186,7 +188,7 @@ int main(int argc, char** argv) {
 
 	for( i=0; i<head.prg_entry_count; i++ ) {
 
-		if( prg_heads[i].flags == 4 ) {
+		if( (prg_heads[i].seg_type != PT_LOAD) || (prg_heads[i].flags == 4) ) {
 			continue;
 		}
 

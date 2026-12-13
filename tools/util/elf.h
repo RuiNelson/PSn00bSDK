@@ -40,6 +40,8 @@ typedef struct {
 	unsigned int alignment;
 } PRG_HEADER;
 
+#define PT_LOAD 1	// a program header's seg_type for a loadable segment
+
 #pragma pack(pop)
 
 #endif /* _ELF_H */
