@@ -31,7 +31,7 @@
 	"lwc2	$1, 4( %0 );"	\
 	:						\
 	: "r"( r0 )				\
-	: "$t0" )
+	: "$8" )
 
 /**
  * @brief Loads a single SVECTOR to GTE vector register V1
@@ -44,7 +44,7 @@
 	"lwc2	$3, 4( %0 );"	\
 	:						\
 	: "r"( r0 )				\
-	: "$t0" )
+	: "$8" )
 
 /**
  * @brief Loads a single SVECTOR to GTE vector register V2
@@ -57,7 +57,7 @@
 	"lwc2	$5, 4( %0 );"	\
 	:						\
 	: "r"( r0 )				\
-	: "$t0" )
+	: "$8" )
 
 /**
  * @brief Load three SVECTORs to GTE vector registers at once
@@ -307,7 +307,7 @@
 	"ctc2	$t2, $15;"		\
 	:						\
 	: "r"( r0 ), "r"( r1 ), "r"( r2 )	\
-	: "$t0", "$t1", "$t2" )
+	: "$8", "$9", "$10" )
 
 #define gte_ldfcdir( r0, r1, r2 ) __asm__ volatile ( \
 	"ctc2	%0, $21;"		\
@@ -341,7 +341,7 @@
 	"ctc2	$t1, $25;"		\
 	:						\
 	: "r"( r0 ), "r"( r1 )	\
-	: "$t0", "$t1" )
+	: "$8", "$9" )
 
 /**
  * @brief Sets the distance of the projection plane
@@ -383,7 +383,7 @@
 	"ctc2	$t2, $4;"		\
 	:						\
 	: "r"( r0 )				\
-	: "$t0", "$t1", "$t2" )
+	: "$8", "$9", "$10" )
 
 #define gte_ldsvllrow0( r0 ) __asm__ volatile ( \
 	"lw	$12, 0( %0 );"		\
@@ -418,7 +418,7 @@
 	"ctc2	$t2, $12;"		\
 	:						\
 	: "r"( r0 )				\
-	: "$t0", "$t1", "$t2" )
+	: "$8", "$9", "$10" )
 
 #define gte_ldsvlcrow0( r0 ) __asm__ volatile ( \
 	"lw	$12, 0( %0 );"		\
@@ -453,7 +453,7 @@
 	"ctc2	$t2, $20;"		\
 	:						\
 	: "r"( r0 )				\
-	: "$t0", "$t1", "$t2" )
+	: "$8", "$9", "$10" )
 
 /**
  * @brief Sets the translation portion of a MATRIX to the GTE
@@ -470,7 +470,7 @@
 	"ctc2	$t2, $7;"		\
 	:						\
 	: "r"( r0 )				\
-	: "$t0", "$t1", "$t2" )
+	: "$8", "$9", "$10" )
 
 #define gte_ldtr( r0, r1, r2 ) __asm__ volatile ( \
 	"ctc2	%0, $5;"		\
